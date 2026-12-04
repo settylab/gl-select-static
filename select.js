@@ -161,6 +161,18 @@ proto.query = function(x, y, radius) {
      Math.sqrt(closest[2]))
 }
 
+// Read the buffer back now (a pick pass drawn on demand is queried at once)
+proto.sync = function() {
+  if(!this.gl) {
+    return
+  }
+  if(this._readTimeout) {
+    clearTimeout(this._readTimeout)
+  }
+  this._readCallback()
+  this.gl.bindFramebuffer(this.gl.FRAMEBUFFER, null)
+}
+
 proto.dispose = function() {
   if(!this.gl) {
     return
